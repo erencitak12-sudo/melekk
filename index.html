@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Sonsuz Aşkım Melek Eren</title>
+    <style>
+        /* Arka Plan ve Genel Ayarlar */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(rgba(255, 0, 85, 0.4), rgba(51, 0, 102, 0.5)), 
+                        url('bizim_fotografimiz.jpg'); /* Fotoğrafın buraya gelecek */
+            background-size: cover;
+            background-position: center;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            animation: bgShift 15s ease infinite;
+        }
+
+        @keyframes bgShift {
+            0% { background-color: #ff0055; }
+            50% { background-color: #9900ff; }
+            100% { background-color: #ff0055; }
+        }
+
+        /* Cam Kart Tasarımı */
+        .glass-card {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            padding: 60px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+            animation: floatCard 4s ease-in-out infinite;
+        }
+
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        h1 {
+            font-size: 5rem;
+            margin: 0;
+            color: #fff;
+            text-shadow: 0 0 20px #ff0055, 0 0 40px #ff0055;
+        }
+
+        .heart-icon {
+            font-size: 100px;
+            display: block;
+            margin: 20px 0;
+            animation: pulse 0.7s infinite alternate;
+        }
+
+        @keyframes pulse {
+            to { transform: scale(1.3); }
+        }
+
+        /* Müzik Çalar Tasarımı (Görünmez ama altta durur) */
+        .music-player {
+            position: absolute;
+            bottom: 80px;
+            z-index: 20;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px;
+            border-radius: 30px;
+            backdrop-filter: blur(5px);
+        }
+
+        .love-bar {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: rgba(255, 0, 85, 0.8);
+            color: white;
+            padding: 15px 0;
+            font-weight: bold;
+            font-size: 1.4rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="music-player">
+        <audio id="asik" controls autoplay loop>
+            <source src="biz_iki_asik.mp3" type="audio/mpeg">
+            Tarayıcın bu sesi desteklemiyor heval.
+        </audio>
+    </div>
+
+    <div class="glass-card">
+        <h1>MELEK EREN</h1>
+        <span class="heart-icon">💖</span>
+        <p style="font-size: 2rem; color: #ffeb3b; font-weight: bold;">BİZ İKİ AŞIK...</p>
+        <p style="font-size: 1.2rem; color: #fff;">Seni her melodide daha çok seviyorum.</p>
+    </div>
+
+    <div class="love-bar">
+        <marquee scrollamount="12">
+            ✨ MELEK EREN SENİ ÇOK SEVİYORUM ✨ İYİ Kİ VARSIN ✨ BU ŞARKI BİZİM İÇİN ✨ SONSUZA KADAR...
+        </marquee>
+    </div>
+
+    <script>
+        // Bazı tarayıcılar autoplay'e izin vermez, sayfaya ilk tıklandığında müzik başlasın diye:
+        window.addEventListener('click', function() {
+            var audio = document.getElementById('asik');
+            audio.play();
+        });
+    </script>
+
+</body>
+</html>
